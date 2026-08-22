@@ -1,11 +1,11 @@
 "use client";
 
-import { profileData } from "@/data/placeholder";
+import { Profile } from "@/types";
 import { ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-export function Hero() {
+export default function Hero({ profile: profileData }: { profile: Profile }) {
   return (
     <section className="min-h-[90vh] flex flex-col justify-center max-w-7xl mx-auto px-6 pt-20">
       <motion.div 

@@ -1,10 +1,10 @@
 "use client";
 
-import { experienceData } from "@/data/placeholder";
+import { Experience } from "@/types";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, viewportSettings } from "@/lib/animations";
 
-export function ExperienceTimeline() {
+export default function ExperienceTimeline({ experience: experienceData }: { experience: Experience[] }) {
   return (
     <section id="experience" className="py-24 bg-surface/30 border-t border-border">
       <div className="max-w-3xl mx-auto px-6">
@@ -54,7 +54,7 @@ export function ExperienceTimeline() {
               </p>
               
               <div className="flex flex-wrap gap-2">
-                {job.technologies.map((tech) => (
+                {(job.technologies || []).map((tech) => (
                   <span 
                     key={tech} 
                     className="px-3 py-1 bg-background rounded-full text-xs font-semibold text-muted border border-border"

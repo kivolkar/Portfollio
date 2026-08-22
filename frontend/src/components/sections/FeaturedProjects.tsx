@@ -1,11 +1,11 @@
 "use client";
 
-import { projectsData } from "@/data/placeholder";
+import { Project } from "@/types";
 import { ExternalLink, Code } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, viewportSettings } from "@/lib/animations";
 
-export function FeaturedProjects() {
+export default function FeaturedProjects({ projects: projectsData }: { projects: Project[] }) {
   const featured = projectsData.filter((p) => p.featured);
 
   return (
@@ -55,7 +55,7 @@ export function FeaturedProjects() {
                   </p>
                   
                   <div className="flex flex-wrap gap-2 mb-8">
-                    {project.technologies.slice(0, 4).map((tech) => (
+                    {(project.technologies || []).slice(0, 4).map((tech) => (
                       <span 
                         key={tech} 
                         className="px-3 py-1 bg-surface rounded-full text-xs font-medium text-muted border border-border"

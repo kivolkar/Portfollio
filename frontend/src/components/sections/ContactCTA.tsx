@@ -4,7 +4,7 @@ import { Send } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeInUp, viewportSettings } from "@/lib/animations";
 
-export function ContactCTA() {
+export default function ContactCTA() {
   return (
     <section id="contact" className="py-32 border-t border-border overflow-hidden">
       <motion.div 

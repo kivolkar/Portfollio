@@ -1,10 +1,10 @@
 "use client";
 
-import { profileData } from "@/data/placeholder";
+import { Profile } from "@/types";
 import { motion } from "framer-motion";
 import { fadeInUp, viewportSettings } from "@/lib/animations";
 
-export function AboutPreview() {
+export default function AboutPreview({ profile: profileData }: { profile: Profile }) {
   return (
     <section id="about" className="py-24 border-t border-border">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row gap-16">
@@ -28,7 +28,7 @@ export function AboutPreview() {
           <div className="flex flex-col gap-3">
             <div className="flex gap-2">
               <span className="text-primary font-bold">Current Focus:</span>
-              <span className="text-muted">{profileData.currentFocus.join(", ")}</span>
+              <span className="text-muted">{(profileData.currentFocus || []).join(", ")}</span>
             </div>
             <div className="flex gap-2">
               <span className="text-primary font-bold">Goal:</span>

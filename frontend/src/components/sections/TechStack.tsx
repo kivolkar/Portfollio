@@ -1,10 +1,10 @@
 "use client";
 
-import { skillsData } from "@/data/placeholder";
+import { Skill } from "@/types";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, viewportSettings } from "@/lib/animations";
 
-export function TechStack() {
+export default function TechStack({ skills: skillsData }: { skills: Skill[] }) {
   const categories = Array.from(new Set(skillsData.map((s) => s.category)));
 
   return (

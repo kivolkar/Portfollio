@@ -1,7 +1,7 @@
 import { Code, Briefcase, Globe } from "lucide-react";
-import { profileData } from "@/data/placeholder";
+import { Profile } from "@/types";
 
-export function Footer() {
+export default function Footer({ profile: profileData }: { profile: Profile }) {
   const currentYear = new Date().getFullYear();
   
   return (
