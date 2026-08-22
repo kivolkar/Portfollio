@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Color Palette */
+  --color-background: #09090b; /* zinc-950 */
+  --color-foreground: #fafafa; /* zinc-50 */
+  
+  --color-surface: #18181b;    /* zinc-900 */
+  --color-surface-hover: #27272a; /* zinc-800 */
+  
+  --color-primary: #f97316;    /* orange-500 */
+  --color-primary-hover: #ea580c; /* orange-600 */
+  
+  --color-muted: #a1a1aa;      /* zinc-400 */
+  --color-border: #27272a;     /* zinc-800 */
+  
+  /* Breakpoints */
+  --breakpoint-mobile: 375px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface/80 backdrop-blur-md border border-border;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-300;
+  }
+}
