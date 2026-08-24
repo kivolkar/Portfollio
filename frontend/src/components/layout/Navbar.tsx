@@ -22,17 +22,25 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-8 text-sm font-medium text-muted">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="hover:text-primary transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className="hidden md:flex items-center gap-8">
+          <nav className="flex gap-8 text-sm font-medium text-muted">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="hover:text-primary transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <a 
+            href="/admin" 
+            className="px-4 py-2 text-xs font-semibold rounded-md border border-primary/30 text-primary hover:bg-primary hover:text-background transition-all"
+          >
+            Admin Login
+          </a>
+        </div>
 
         {/* Mobile Toggle */}
         <button
@@ -58,6 +66,13 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a 
+              href="/admin" 
+              className="mt-2 text-center px-4 py-3 text-sm font-semibold rounded-md bg-primary/10 text-primary hover:bg-primary hover:text-background transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              Admin Login
+            </a>
           </nav>
         </div>
       )}

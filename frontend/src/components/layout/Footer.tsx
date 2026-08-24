@@ -1,5 +1,6 @@
 import { Code, Briefcase, Globe } from "lucide-react";
 import { Profile } from "@/types";
+import Link from "next/link";
 
 export default function Footer({ profile: profileData }: { profile: Profile }) {
   const currentYear = new Date().getFullYear();
@@ -30,7 +31,7 @@ export default function Footer({ profile: profileData }: { profile: Profile }) {
         </div>
         
         <div className="text-sm text-muted text-center md:text-right">
-          &copy; {currentYear} All rights reserved.
+          <Link href="/admin" className="cursor-default hover:text-primary transition-colors">&copy;</Link> {currentYear} All rights reserved.
         </div>
       </div>
     </footer>

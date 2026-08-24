@@ -8,6 +8,7 @@ import { SkillsModule } from './skills/skills.module';
 import { ExperienceModule } from './experience/experience.module';
 import { ProfileModule } from './profile/profile.module';
 import { ContactModule } from './contact/contact.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -19,11 +20,12 @@ import { ContactModule } from './contact/contact.module';
       }),
       inject: [ConfigService],
     }),
-    ProjectsModule, 
-    SkillsModule, 
-    ExperienceModule, 
-    ProfileModule, 
-    ContactModule
+    ProjectsModule,
+    SkillsModule,
+    ExperienceModule,
+    ProfileModule,
+    ContactModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
